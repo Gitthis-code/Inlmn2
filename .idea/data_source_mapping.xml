@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/sqlCode/management.sql" value="8503c531-fed5-4e17-9452-1e7d6b1ca210" />
+    <file url="file://$PROJECT_DIR$/src/main/java/JDBC.java" value="8503c531-fed5-4e17-9452-1e7d6b1ca210" />
+  </component>
+</project>
