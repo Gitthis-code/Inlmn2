@@ -5,6 +5,9 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceConfiguration;
 
+import java.sql.PreparedStatement;
+import java.util.List;
+
 public class JPAMain {
 
     static void main() {
@@ -17,14 +20,20 @@ public class JPAMain {
                 .property("jakarta.persistence.jdbc.user", System.getenv("MYSQL_USER"))
                 .property("jakarta.persistence.jdbc.password", System.getenv("MYSQL_PASS"));
 
+        String sql = "select a from Pet a";
+
+
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
-            var pets  = em.createQuery("select a from Pet a", Pet.class)
-                        .getResultList();
+
+            List<Pet> pets = em.createQuery(sql, Pet.class)
+                    .getResultList();
 
             pets.forEach(System.out::println);
         }
     }
+
+
 
 }

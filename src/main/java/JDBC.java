@@ -1,4 +1,7 @@
+import JPA.Pet;
+
 import java.sql.*;
+import java.util.List;
 
 
 public class JDBC {
@@ -7,13 +10,17 @@ public class JDBC {
 
     static void main() throws SQLException {
 
+
+
+        findPetsByName("Boonie");
+
         String username = System.getenv("MYSQL_USER");
         String password = System.getenv("MYSQL_PASS");
 
 
         try (Connection conn = DriverManager.getConnection(url, username, password)) {
 
-            String Sql = "select pet_id, pet_name, species, owner_id from pet";
+            String Sql = "select * from pet";
 
             try (Statement statement = conn.createStatement();
                  ResultSet result = statement.executeQuery(Sql)) {
@@ -30,33 +37,31 @@ public class JDBC {
             System.out.println("SQLError: " + e.getErrorCode());
         }
 
-        IO.println();
-        String userInput = IO.readln("Vilket djur vill du hitta?");
-
-        findPetsByName(userInput);
     }
 
     static void findPetsByName(String name) throws SQLException {
 
         String username = System.getenv("MYSQL_USER");
         String password = System.getenv("MYSQL_PASS");
-        try (Connection conn = DriverManager.getConnection(url, username, password)) {
 
-            String Sql = "select pet_id, pet_name, species, owner_id from pet where pet_name = '" + name + "'";
-
-            try (Statement statement = conn.createStatement();
-                 ResultSet result = statement.executeQuery(Sql)) {
+        String sql = "select * from pet where pet_name = '" + name + "'";
 
 
-                while (result.next()) {
-                    System.out.println(result.getInt(1) + ": " + result.getString(2)
-                            + " " + result.getString(3) + " " + result.getInt(4));
-                }
+        try (Connection conn = DriverManager.getConnection(url, username, password);
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rslt = pstmt.executeQuery()) {
 
+            while (rslt.next()) {
+                int id = rslt.getInt("pet_id");
+                String petName = rslt.getString("pet_name");
+                String species = rslt.getString("species");
+                int ownerId = rslt.getInt("owner_id");
+
+                System.out.println("ID: " + id + ", name: " + petName + ", Species: " + species + ", OwnerId: " + ownerId);
             }
 
         } catch (SQLException e) {
-            System.out.println("SQLError: " + e.getErrorCode());
+            e.printStackTrace();
         }
     }
 

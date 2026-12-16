@@ -1,4 +1,8 @@
-create database if not exists vetclinic;
+drop database if exists vetclinic;
+
+create database vetclinic;
+
+use vetclinic;
 
 create table owner(
                       owner_id int primary key auto_increment,
@@ -49,12 +53,14 @@ values('2026-01-10', 450, 'Vaccination', 1, 1),
       ('2026-02-14', 600, 'Öroninflammation', 1, 2),
       ('2026-01-20', 800, 'Hälta', 2, 3),
       ('2026-04-05', 300, 'Kontroll', 2, 3),
-      ('2026-02-28', 350, 'Tandkontroll', 3, 4),
-      ('2026-11-12', 600, 'Öroninflamamtion', 4, 5);
+      ('2026-02-28', 350, 'Tandkontroll', 3, 4);
 
 select count(*) from owner;
+-- owner count = 4
 select count(*) from pet;
+-- pet count = 5
 select count(*) from visit;
+-- visits count = 6
 
 insert into pet(pet_name, species, owner_id)
 values('Pluto', 'Hund', 10);
