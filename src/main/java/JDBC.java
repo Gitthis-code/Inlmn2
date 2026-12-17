@@ -44,22 +44,26 @@ public class JDBC {
         String username = System.getenv("MYSQL_USER");
         String password = System.getenv("MYSQL_PASS");
 
-        String sql = "select * from pet where pet_name = '" + name + "'";
+        String sql = "select * from pet where pet_name = ?";
 
+        //String searchedPetName = name;
 
         try (Connection conn = DriverManager.getConnection(url, username, password);
-             PreparedStatement pstmt = conn.prepareStatement(sql);
-             ResultSet rslt = pstmt.executeQuery()) {
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            while (rslt.next()) {
-                int id = rslt.getInt("pet_id");
-                String petName = rslt.getString("pet_name");
-                String species = rslt.getString("species");
-                int ownerId = rslt.getInt("owner_id");
+            //pstmt.setString(1, searchedPetName);
+            pstmt.setString(1, name);
 
-                System.out.println("ID: " + id + ", name: " + petName + ", Species: " + species + ", OwnerId: " + ownerId);
+            try (ResultSet rslt = pstmt.executeQuery()) {
+                while (rslt.next()) {
+                    int id = rslt.getInt("pet_id");
+                    String petName = rslt.getString("pet_name");
+                    String species = rslt.getString("species");
+                    int ownerId = rslt.getInt("owner_id");
+
+                    System.out.println("ID: " + id + ", name: " + petName + ", Species: " + species + ", OwnerId: " + ownerId);
+                }
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
