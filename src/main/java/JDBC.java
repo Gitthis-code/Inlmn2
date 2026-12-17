@@ -46,7 +46,7 @@ public class JDBC {
 
         String sql = "select * from pet where pet_name = ?";
 
-        //String searchedPetName = name;
+        //String searchedPetName = IO.readln("Vilket djur letar du efter?");
 
         try (Connection conn = DriverManager.getConnection(url, username, password);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
